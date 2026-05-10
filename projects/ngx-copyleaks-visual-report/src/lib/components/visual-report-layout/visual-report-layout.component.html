@@ -1,0 +1,29 @@
+<div class="vr-layout-container">
+  <cls-visual-report-header
+    [image]="imageUrl() ?? imageBase64()"
+    [zoom]="zoom"
+    [viewState]="viewState()"
+    [isAIDetected]="isAIDetected()"
+    [isLoading]="isLoading()"
+  >
+    <ng-content></ng-content>
+  </cls-visual-report-header>
+  <div class="vr-body-container" [class.mobile-collapsed]="mobileCollapsed()">
+    <cls-visual-report-main-content
+      [isLoading]="isLoading()"
+      [isAIDetected]="isAIDetected()"
+      [image]="imageUrl()"
+      [imageBase64]="imageBase64()"
+      [zoom]="zoom"
+      [viewState]="viewState()"
+      [result]="reportData()?.result ?? null"
+      [imageShape]="reportData()?.imageInfo?.shape ?? null"
+    ></cls-visual-report-main-content>
+    <cls-visual-report-results-panel
+      #resultsPanelEl
+      [reportData]="reportData()"
+      [isLoading]="isLoading()"
+      [displayName]="displayName()"
+    ></cls-visual-report-results-panel>
+  </div>
+</div>

@@ -1,0 +1,75 @@
+@use "container-styles" as *;
+@use "screen-sizes" as *;
+@use "font-styles" as *;
+@use "color-pallete" as colors;
+
+:host {
+  display: block;
+}
+
+.vr-legend-container {
+  @extend %flex-center-container;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
+
+  @include on-mobile-screen {
+    width: 100%;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .vr-legend-label {
+    color: colors.$neutral-800;
+    white-space: nowrap;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .vr-legend-bar {
+    display: flex;
+    flex-direction: row;
+    height: 18px;
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    @include on-mobile-screen {
+      flex: 1;
+      width: auto;
+      min-width: 0;
+    }
+
+    .vr-legend-segment {
+      width: 18px;
+      height: 100%;
+      flex-shrink: 0;
+
+      @include on-mobile-screen {
+        width: auto;
+        flex: 1;
+      }
+
+      &.ai {
+        background-color: colors.$red-500;
+      }
+      &.no-ai {
+        background-color: colors.$green-600;
+      }
+      &.low {
+        background-color: colors.$orange-200;
+      }
+      &.medium {
+        background-color: colors.$orange-400;
+      }
+      &.high {
+        background-color: colors.$red-500;
+      }
+    }
+  }
+}

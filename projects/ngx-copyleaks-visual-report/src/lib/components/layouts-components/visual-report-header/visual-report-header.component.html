@@ -1,0 +1,111 @@
+<div class="header-container">
+  <div class="header-content">
+    <div class="main-header-actions">
+      @if (isAIDetected()) {
+        <span
+          #opacityTarget
+          class="cls-vr-overlay-anchor"
+          style="display: inline-flex"
+        >
+          <sb-icon-button
+            size="md"
+            type="tertiary"
+            sbTooltip="Mask opacity"
+            sbTooltipPosition="bottom"
+            icon="opacity"
+            [disabled]="viewState().viewType() === 'hidden'"
+            [loading]="isLoading()"
+            [forceHover]="isOpacityOpen()"
+            (click)="toggleOpacityPopover($event)"
+          ></sb-icon-button>
+        </span>
+        <sb-popover
+          #opacityPopover
+          styleClass="opacity-popover"
+          [appendTo]="_dataService.overlayContainer()"
+          [focusOnShow]="false"
+          (onShow)="onOpacityPopoverShow()"
+          (onHide)="isOpacityOpen.set(false)"
+        >
+          <div class="cls-vr-opacity-popup">
+            <sb-slider
+              [value]="viewState().opacity()"
+              (valueChange)="onOpacityChange($event)"
+              [min]="0"
+              [max]="1"
+              [step]="0.01"
+              orientation="vertical"
+              (keydown.tab)="onSliderTabOut($event)"
+            ></sb-slider>
+            <span class="opacity-value">{{
+              viewState().opacity() | number: "1.1-2"
+            }}</span>
+          </div>
+        </sb-popover>
+
+        <span
+          #viewTypeTarget
+          class="cls-vr-overlay-anchor"
+          style="display: inline-flex"
+        >
+          <sb-icon-button
+            size="md"
+            type="tertiary"
+            sbTooltip="Masks"
+            sbTooltipPosition="bottom"
+            [icon]="selectedViewOption().icon"
+            [loading]="isLoading()"
+            [forceHover]="isViewTypeOpen()"
+            (click)="viewTypeMenu.toggle($event)"
+          ></sb-icon-button>
+        </span>
+        <sb-menu-v2
+          #viewTypeMenu
+          [options]="viewTypeMenuItems()"
+          [value]="selectedMenuValue()"
+          [popup]="true"
+          dataKey="label"
+          (onChange)="onViewTypeChange($event)"
+          (onShow)="onViewTypeMenuShow()"
+          (onHide)="onViewTypeMenuHide()"
+        ></sb-menu-v2>
+      }
+      <div class="zoom-actions">
+        <sb-icon-button
+          #zoomInButton
+          size="md"
+          sbTooltip="Zoom In"
+          sbTooltipPosition="bottom"
+          type="tertiary"
+          icon="zoom_in"
+          [disabled]="!image() || zoom().isAtMax()"
+          [loading]="isLoading()"
+          (click)="zoom().zoomIn()"
+        ></sb-icon-button>
+        <sb-icon-button
+          size="md"
+          type="tertiary"
+          sbTooltip="Reset zoom"
+          sbTooltipPosition="bottom"
+          icon="fullscreen"
+          [disabled]="!image() || zoom().isAtMin()"
+          [loading]="isLoading()"
+          (click)="zoom().reset()"
+        ></sb-icon-button>
+        <sb-icon-button
+          size="md"
+          sbTooltip="Zoom out"
+          sbTooltipPosition="bottom"
+          type="tertiary"
+          icon="zoom_out"
+          [disabled]="!image() || zoom().isAtMin()"
+          [loading]="isLoading()"
+          (click)="zoom().zoomOut()"
+        ></sb-icon-button>
+      </div>
+    </div>
+    <div class="custom-header-actions">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</div>

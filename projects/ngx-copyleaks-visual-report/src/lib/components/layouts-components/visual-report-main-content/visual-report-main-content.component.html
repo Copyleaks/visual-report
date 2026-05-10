@@ -1,0 +1,73 @@
+@if (!resolvedImageSrc()) {
+  <div class="content-container loading-placeholder">
+    <sb-icon iconName="image" size="4xl"></sb-icon>
+    <span class="loading-label">{{ loadingLabel }}</span>
+  </div>
+} @else {
+  <div
+    #contentContainer
+    class="content-container"
+    [class.can-drag]="!zoom().isAtMin()"
+    [class.dragging]="isDragging()"
+    (mousedown)="onMouseDown($event)"
+    (touchstart)="onTouchStart($event)"
+    (mouseenter)="onMouseEnter()"
+    (mousemove)="onMouseMove()"
+    (mouseleave)="onMouseLeave()"
+  >
+    @if (!imageLoaded() && !imageError()) {
+      <div class="content-container loading-placeholder">
+        <sb-icon iconName="image" size="4xl"></sb-icon>
+        <span class="loading-label">{{ loadingLabel }}</span>
+      </div>
+    }
+    <div
+      #imageWrapper
+      class="image-wrapper"
+      [hidden]="!imageLoaded() && !imageError()"
+    >
+      @if (isAIDetected() && viewState().viewType() !== "hidden") {
+        <cls-visual-report-legend
+          [shouldShowDefaultMask]="viewState().viewType() === 'standard'"
+          [class.show-on-desktop]="showLegendHover()"
+        ></cls-visual-report-legend>
+      }
+
+      <div class="image-viewport">
+        <div
+          #imageGroup
+          class="image-group"
+          [style.transform]="transform()"
+          [style.aspect-ratio]="imageAspectRatio()"
+          [class.no-transition]="isDragging()"
+        >
+          <img
+            [src]="resolvedImageSrc()"
+            draggable="false"
+            [attr.alt]="imageAlt"
+            (load)="onImageLoad($event)"
+            (error)="onImageError()"
+          />
+          @if (isAIDetected() && viewState().viewType() === "standard") {
+            <cls-visual-report-default-mask
+              [opacity]="viewState().opacity()"
+              [result]="result()"
+              [imageShape]="imageShape()"
+            ></cls-visual-report-default-mask>
+          }
+          @if (isAIDetected() && viewState().viewType() === "gradual") {
+            <cls-visual-report-gradual-mask
+              [opacity]="viewState().opacity()"
+              [result]="result()"
+              [imageShape]="imageShape()"
+            ></cls-visual-report-gradual-mask>
+          }
+        </div>
+
+        <div class="zoom-chip" [class.visible]="showZoomChip()">
+          {{ zoomLabel }} {{ zoomPercent() }}%
+        </div>
+      </div>
+    </div>
+  </div>
+}

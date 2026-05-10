@@ -1,0 +1,137 @@
+@if (isEmbeddedMobile()) {
+  <div class="mobile-embed-wrapper">
+    <cls-visual-report
+      [isLoading]="isLoading()"
+      [imageUrl]="demoImageUrl"
+      [reportData]="demoReportData()"
+    />
+  </div>
+} @else {
+  <div class="sandbox-container">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <h2>Report Controls</h2>
+        <p>Play with different states</p>
+      </header>
+
+      <div class="control-group">
+        <h3>View Mode</h3>
+        <button
+          (click)="setViewMode('desktop')"
+          [class.active]="viewMode() === 'desktop'"
+        >
+          🖥️ Desktop
+        </button>
+        <button
+          (click)="setViewMode('mobile')"
+          [class.active]="viewMode() === 'mobile'"
+        >
+          📱 Mobile
+        </button>
+      </div>
+
+      @if (viewMode() === "desktop") {
+        <div class="control-group">
+          <h3>Detection State</h3>
+          <button
+            (click)="setReportState('no-ai')"
+            [class.active]="reportState() === 'no-ai'"
+          >
+            No AI Detected
+          </button>
+          <button
+            (click)="setReportState('ai')"
+            [class.active]="reportState() === 'ai'"
+          >
+            AI Detected
+          </button>
+        </div>
+
+        <div class="control-group">
+          <h3>Data Volume</h3>
+          <button
+            (click)="setReportState('less-data')"
+            [class.active]="reportState() === 'less-data'"
+          >
+            Less Data
+          </button>
+          <button
+            (click)="setReportState('more-data')"
+            [class.active]="reportState() === 'more-data'"
+          >
+            More Data
+          </button>
+        </div>
+
+        <div class="control-group">
+          <h3>Gradual Mask</h3>
+          <button
+            (click)="setReportState('gradual-single')"
+            [class.active]="reportState() === 'gradual-single'"
+          >
+            Gradual — Single Region
+          </button>
+          <button
+            (click)="setReportState('gradual-multi')"
+            [class.active]="reportState() === 'gradual-multi'"
+          >
+            Gradual — Multi Region
+          </button>
+        </div>
+
+        <div class="control-group">
+          <h3>Simulation</h3>
+          <button (click)="toggleLoading()">
+            Toggle Loading: {{ isLoading() ? "ON" : "OFF" }}
+          </button>
+        </div>
+
+        <footer class="sidebar-footer">
+          <p>
+            Current State: <strong>{{ reportState() }}</strong>
+          </p>
+        </footer>
+      } @else {
+        <p class="mobile-hint">
+          Showing two mobile previews side-by-side below.
+        </p>
+      }
+    </aside>
+
+    <main class="content" [class.mobile-content]="viewMode() === 'mobile'">
+      @if (viewMode() === "desktop") {
+        <cls-visual-report
+          [isLoading]="isLoading()"
+          [imageUrl]="demoImageUrl"
+          [reportData]="demoReportData()"
+        />
+      } @else {
+        <div class="mobile-previews">
+          <div class="mobile-preview-card">
+            <div class="phone-label">No AI Detected</div>
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <iframe
+                class="phone-iframe"
+                [src]="mobileNoAiUrl"
+                title="Mobile – No AI Detected"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="mobile-preview-card">
+            <div class="phone-label">AI Detected</div>
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <iframe
+                class="phone-iframe"
+                [src]="mobileAiUrl"
+                title="Mobile – AI Detected"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      }
+    </main>
+  </div>
+}

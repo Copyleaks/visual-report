@@ -1,0 +1,63 @@
+@use "screen-sizes" as *;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.vr-layout-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 4px 24px 24px 24px;
+
+  @include on-mobile-screen {
+    padding: 0;
+  }
+
+  .vr-body-container {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    min-height: 0;
+    gap: 24px;
+
+    @include on-mobile-screen {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    cls-visual-report-main-content {
+      flex: 3;
+      min-width: 0;
+      min-height: 0;
+
+      @include on-mobile-screen {
+        flex: 65;
+        width: 100%;
+        transition: flex-grow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+    }
+
+    cls-visual-report-results-panel {
+      flex: 1;
+      min-height: 0;
+
+      @include on-mobile-screen {
+        flex: 35;
+        width: 100%;
+        min-height: 0;
+        padding: 0 22px 0 20px;
+        overflow-y: auto;
+      }
+    }
+
+    &.mobile-collapsed {
+      @include on-mobile-screen {
+        cls-visual-report-main-content {
+          flex: 25;
+        }
+      }
+    }
+  }
+}

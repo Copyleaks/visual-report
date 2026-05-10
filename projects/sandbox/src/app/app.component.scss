@@ -1,0 +1,226 @@
+.sandbox-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  background-color: #f8f9fa;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-right: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.02);
+  z-index: 10;
+  box-sizing: border-box;
+  overflow-y: auto;
+
+  .sidebar-header {
+    margin-bottom: 32px;
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1a1b1e;
+    }
+    p {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      color: #868e96;
+    }
+  }
+
+  .control-group {
+    margin-bottom: 24px;
+
+    h3 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #adb5bd;
+      margin-bottom: 12px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 10px 16px;
+      margin-bottom: 8px;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #495057;
+      text-align: left;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: #f1f3f5;
+        border-color: #ced4da;
+      }
+
+      &.active {
+        background-color: #e7f5ff;
+        border-color: #339af0;
+        color: #1971c2;
+        box-shadow: 0 2px 4px rgba(51, 154, 240, 0.1);
+      }
+    }
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #f1f3f5;
+
+    p {
+      margin: 0;
+      font-size: 0.75rem;
+      color: #adb5bd;
+      strong {
+        color: #1a1b1e;
+      }
+    }
+  }
+
+  .mobile-hint {
+    font-size: 0.8125rem;
+    color: #868e96;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+  background-image: radial-gradient(#dee2e6 1px, transparent 1px);
+  background-size: 20px 20px;
+
+  &.mobile-content {
+    overflow-y: auto;
+    align-items: flex-start;
+    padding: 32px 20px;
+  }
+}
+
+cls-visual-report {
+  width: 100%;
+  max-width: 1600px;
+  height: calc(100vh - 40px);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  display: block;
+  overflow: hidden;
+}
+
+.mobile-previews {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-bottom: 40px;
+}
+
+.mobile-preview-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.phone-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #495057;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+$phone-width: 390px;
+$phone-height: 780px;
+$phone-radius: 44px;
+$phone-border: 10px;
+
+.phone-frame {
+  position: relative;
+  width: $phone-width + $phone-border * 2;
+  height: $phone-height + $phone-border * 2;
+  background: #1a1b1e;
+  border-radius: $phone-radius;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 24px 64px rgba(0, 0, 0, 0.35),
+    0 8px 24px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+
+  .phone-notch {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    width: 120px;
+    height: 32px;
+    background: #1a1b1e;
+    border-radius: 0 0 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: $phone-border;
+
+    &::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      background: #2c2d31;
+      border-radius: 50%;
+      border: 2px solid #35363b;
+    }
+  }
+
+  .phone-iframe {
+    flex: 1;
+    width: $phone-width;
+    border: none;
+    background: white;
+    display: block;
+    border-radius: 0 0 ($phone-radius - $phone-border)
+      ($phone-radius - $phone-border);
+  }
+}
+
+.mobile-embed-wrapper {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+
+  cls-visual-report {
+    max-width: 100%;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

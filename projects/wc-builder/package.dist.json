@@ -1,0 +1,20 @@
+{
+  "name": "copyleaks-visual-report-wc",
+  "version": "0.0.2",
+  "description": "Copyleaks Visual Report as a framework-agnostic web component (custom element)",
+  "main": "copyleaks-visual-report.js",
+  "module": "copyleaks-visual-report.js",
+  "files": [
+    "copyleaks-visual-report.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "copyleaks",
+    "web-component",
+    "custom-element",
+    "ai-detection",
+    "visual-report"
+  ],
+  "license": "MIT"
+}

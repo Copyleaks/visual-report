@@ -1,0 +1,11 @@
+<div class="vr-legend-container">
+  <span class="vr-legend-label">{{ legendConfig().leftLabel }}</span>
+
+  <div class="vr-legend-bar">
+    @for (segmentClass of legendConfig().segments; track $index) {
+      <div class="vr-legend-segment" [class]="segmentClass"></div>
+    }
+  </div>
+
+  <span class="vr-legend-label">{{ legendConfig().rightLabel }}</span>
+</div>

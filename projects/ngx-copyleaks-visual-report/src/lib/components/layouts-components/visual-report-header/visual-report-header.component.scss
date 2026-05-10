@@ -1,0 +1,67 @@
+@use "container-styles" as *;
+@use "font-styles" as *;
+@use "screen-sizes" as *;
+@use "color-pallete" as colors;
+
+:host {
+  display: block;
+}
+
+.header-container {
+  position: relative;
+
+  .header-content {
+    @extend %flex-row-space-between;
+    padding: 4px;
+
+    @include on-mobile-screen {
+      padding: 4px 12px;
+    }
+  }
+
+  .main-header-actions {
+    @extend %flex-row-start;
+    gap: 4px;
+
+    .zoom-actions {
+      @extend %flex-row-start;
+      gap: 4px;
+
+      @include on-mobile-screen {
+        display: none;
+      }
+    }
+
+    .cls-vr-overlay-anchor {
+      position: relative;
+    }
+  }
+
+  .custom-header-actions {
+    @extend %flex-row-start;
+    gap: 4px;
+  }
+}
+
+.cls-vr-opacity-popup {
+  @extend %flex-center-container-column;
+  padding: 24px 8px;
+  gap: 12px;
+  width: 40px;
+  min-height: 200px;
+  background-color: colors.$neutral-50;
+  border-radius: 99px;
+  box-shadow: 0 4px 24px rgba(colors.$neutral-900, 0.1);
+
+  sb-slider {
+    flex: 1;
+  }
+
+  .opacity-value {
+    @extend %body-medium-semibold;
+    color: colors.$neutral-800;
+    width: 36px;
+    display: inline-block;
+    text-align: center;
+  }
+}

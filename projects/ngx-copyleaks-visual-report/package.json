@@ -1,0 +1,14 @@
+{
+  "name": "ngx-copyleaks-visual-report",
+  "version": "0.0.2",
+  "peerDependencies": {
+    "@angular/common": "^19.0.0",
+    "@angular/core": "^19.0.0",
+    "@angular/localize": "^19.0.0",
+    "@copyleaks/ui": ">=0.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false
+}

@@ -1,0 +1,11 @@
+<div class="cls-vr-overlay-container" #overlayContainer></div>
+<cls-visual-report-layout
+  [isLoading]="resolvedIsLoading()"
+  [reportData]="resolvedReportData()"
+  [imageUrl]="resolvedImageUrl()"
+  [imageBase64]="imageBase64()"
+  [viewState]="viewState"
+  [displayName]="displayName()"
+>
+  <ng-content></ng-content>
+</cls-visual-report-layout>

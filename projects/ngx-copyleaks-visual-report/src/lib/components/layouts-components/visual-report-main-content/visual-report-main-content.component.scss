@@ -1,0 +1,140 @@
+@use "container-styles" as *;
+@use "font-styles" as *;
+@use "screen-sizes" as *;
+@use "color-pallete" as colors;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.content-container {
+  @include general-container(
+    $background-color: colors.$neutral-100,
+    $border-radius: 24px,
+    $padding: 12px,
+    $height: 100%,
+    $position: relative
+  );
+  box-sizing: border-box;
+  overflow: hidden;
+  touch-action: none;
+
+  &.can-drag {
+    cursor: grab;
+  }
+  &.dragging {
+    cursor: grabbing;
+  }
+
+  &.loading-placeholder {
+    @extend %flex-center-container-column;
+    gap: 10px;
+
+    .loading-label {
+      @extend %header-xlarge;
+      color: colors.$neutral-700;
+    }
+
+    sb-icon {
+      color: colors.$blue-500;
+      font-weight: 200 !important;
+    }
+  }
+
+  .image-wrapper {
+    @extend %flex-center-container;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    @include on-mobile-screen {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    cls-visual-report-legend {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 10;
+
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+
+      &.show-on-desktop {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      @include on-mobile-screen {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        order: 2;
+        width: 100%;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+    }
+
+    .image-viewport {
+      position: relative;
+      @extend %flex-center-container;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+
+      @include on-mobile-screen {
+        order: 1;
+        min-height: 0;
+      }
+
+      .image-group {
+        position: relative;
+        max-width: 100%;
+        max-height: 100%;
+        transform-origin: center center;
+        transition: transform 0.2s ease;
+
+        &.no-transition {
+          transition: none;
+        }
+
+        img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          user-select: none;
+          -webkit-user-drag: none;
+          pointer-events: none;
+        }
+      }
+
+      .zoom-chip {
+        @extend %body-medium-regular;
+        position: absolute;
+        bottom: 3%;
+        left: 50%;
+        background-color: rgba(colors.$neutral-100, 0.66);
+        color: colors.$neutral-1000;
+        border-radius: 100px;
+        padding: 4px 8px;
+        z-index: 20;
+
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, 20px);
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &.visible {
+          opacity: 1;
+          transform: translate(-50%, 0);
+        }
+      }
+    }
+  }
+}

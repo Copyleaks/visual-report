@@ -1,0 +1,21 @@
+:host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.grey-wash {
+  position: absolute;
+  inset: 0;
+  background: white;
+  mix-blend-mode: color;
+  z-index: 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
