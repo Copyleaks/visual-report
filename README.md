@@ -28,11 +28,11 @@ Works natively in **Angular, React, Vue 3, and plain HTML**.
 ## Installation
 
 ```bash
-npm install copyleaks-visual-report-wc
+npm install @copyleaks/visual-report
 # or
-yarn add copyleaks-visual-report-wc
+yarn add @copyleaks/visual-report
 # or
-pnpm add copyleaks-visual-report-wc
+pnpm add @copyleaks/visual-report
 ```
 
 The package ships a single pre-built JS file. It registers the `<copyleaks-visual-report>` custom element as soon as the script loads — no build step required.
@@ -49,7 +49,7 @@ The package ships a single pre-built JS file. It registers the `<copyleaks-visua
 "assets": [
   {
     "glob": "copyleaks-visual-report.js",
-    "input": "node_modules/copyleaks-visual-report-wc",
+    "input": "node_modules/@copyleaks/visual-report",
     "output": "/"
   }
 ]
@@ -168,7 +168,7 @@ export class MyComponent implements AfterViewInit {
 
 ```json
 "scripts": {
-  "postinstall": "node -e \"const{cpSync}=require('fs');cpSync('node_modules/copyleaks-visual-report-wc/copyleaks-visual-report.js','public/copyleaks-visual-report.js');\""
+  "postinstall": "node -e \"const{cpSync}=require('fs');cpSync('node_modules/@copyleaks/visual-report/copyleaks-visual-report.js','public/copyleaks-visual-report.js');\""
 }
 ```
 
@@ -322,7 +322,7 @@ export function CopyleaksVisualReport({
 **1. Copy the JS file to `public/`:**
 
 ```bash
-cp node_modules/copyleaks-visual-report-wc/copyleaks-visual-report.js public/
+cp node_modules/@copyleaks/visual-report/copyleaks-visual-report.js public/
 ```
 
 Or add a `postinstall` script (same pattern as the React section above).
@@ -493,7 +493,7 @@ export default function Page() {
 }
 ```
 
-The wrapper component itself (the typed React wrapper from the React section above) lives in a separate file and imports `copyleaks-visual-report-wc`. `dynamic({ ssr: false })` ensures Next never tries to render it during SSR or static export.
+The wrapper component itself (the typed React wrapper from the React section above) lives in a separate file and imports `@copyleaks/visual-report`. `dynamic({ ssr: false })` ensures Next never tries to render it during SSR or static export.
 
 ### Nuxt 3
 
@@ -510,7 +510,7 @@ import { onMounted, ref } from 'vue'
 const reportEl = ref<HTMLElement | null>(null)
 
 onMounted(async () => {
-  await import('copyleaks-visual-report-wc')
+  await import('@copyleaks/visual-report')
   await customElements.whenDefined('copyleaks-visual-report')
   ;(reportEl.value as any).reportData = { /* ... */ }
 })
@@ -529,7 +529,7 @@ onMounted(async () => {
   let el: HTMLElement
 
   onMount(async () => {
-    await import('copyleaks-visual-report-wc')
+    await import('@copyleaks/visual-report')
     await customElements.whenDefined('copyleaks-visual-report')
     ;(el as any).reportData = { /* ... */ }
   })

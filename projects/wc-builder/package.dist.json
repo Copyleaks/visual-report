@@ -1,6 +1,6 @@
 {
-  "name": "copyleaks-visual-report-wc",
-  "version": "0.0.2",
+  "name": "@copyleaks/visual-report",
+  "version": "0.0.3",
   "description": "Copyleaks Visual Report as a framework-agnostic web component (custom element)",
   "main": "copyleaks-visual-report.js",
   "module": "copyleaks-visual-report.js",
@@ -16,5 +16,16 @@
     "ai-detection",
     "visual-report"
   ],
-  "license": "MIT"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Copyleaks/visual-report.git"
+  },
+  "homepage": "https://github.com/Copyleaks/visual-report#readme",
+  "bugs": {
+    "url": "https://github.com/Copyleaks/visual-report/issues"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
 }
